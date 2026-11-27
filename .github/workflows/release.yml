@@ -1,0 +1,71 @@
+name: Build, Test & Release SmaliPatcherANI
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*', 'V*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Read version from module/module.prop
+        id: meta
+        shell: bash
+        run: |
+          VER="$(grep -E '^version=' module/module.prop | head -n1 | cut -d'=' -f2- | tr -d '\r')"
+          echo "version=${VER:-v1.0-RC1}" >> "$GITHUB_OUTPUT"
+          echo "zip_name=SmaliPatcherANI-${VER:-v1.0-RC1}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Package SmaliPatcherANI with AROMA-Next-Installer Action
+        id: ani
+        uses: Miustone/aroma-next-action@v1
+        with:
+          source_dir: module
+          template: magisk
+          aroma_version: latest
+          architectures: arm64,arm32
+          output_zip: dist/${{ steps.meta.outputs.zip_name }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run full verification suite & SHA-256 checksums
+        run: |
+          echo "Packaged with ANI release: ${{ steps.ani.outputs.aroma_release }} (${{ steps.ani.outputs.zip_size }} bytes)"
+          python tests/test_smalipatcher.py --skip-build --zip "dist/${{ steps.meta.outputs.zip_name }}"
+          (cd dist && sha256sum "${{ steps.meta.outputs.zip_name }}" > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: smalipatcher-ani-zip
+          path: |
+            dist/${{ steps.meta.outputs.zip_name }}
+            dist/SHA256SUMS.txt
+
+      - name: Create GitHub Release (Tag or Rolling Latest)
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('SmaliPatcherANI {0}', github.ref_name) || 'SmaliPatcherANI (Latest Build)' }}
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/') || contains(github.ref_name, '-PRE') || contains(github.ref_name, '-TEST') }}
+          generate_release_notes: true
+          make_latest: ${{ startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-PRE') && !contains(github.ref_name, '-TEST') && 'true' || 'false' }}
+          files: |
+            dist/${{ steps.meta.outputs.zip_name }}
+            dist/SHA256SUMS.txt

@@ -1,0 +1,65 @@
+[CENTER][SIZE=6][B][COLOR=#0099CC]SmaliPatcherANI[/COLOR][/B][/SIZE]
+[SIZE=3]Instant On-Device Android 10–17 [ICODE]services.jar[/ICODE] Patcher ([B][COLOR=#00AA55]0.21s Native In-Recovery![/COLOR][/B]) — Powered by [B][COLOR=#0099CC]AROMA-Next-Installer (ANI)[/COLOR][/B] & [B]SmaliPatcherReborn[/B][/SIZE]
+[COLOR=#7F8C8D][I]Zero PC Required • AMOLED Modern Material 3 Touch GUI • 108 KB Static C11 DEX Patcher • 100% Systemless • 3-Boot Bootloop Guard • ANF Bootloop-Saver[/I][/COLOR][/CENTER]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
+[SIZE=5][B][COLOR=#0099CC]Screenshots[/COLOR][/B][/SIZE] [COLOR=#7F8C8D](Pixel 7 Pro • Android 17 / API 37 • OrangeFox R12.0 • AMOLED Modern + Google Sans — Click thumbnails for full QHD+ resolution)[/COLOR]
+
+[SPOILER="Click to view Screenshots (6 Thumbnails — Full QHD+ on Click)"]
+[CENTER]
+[URL=https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/01-welcome-dashboard.png?v=rc1][IMG]https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/thumbs/01-welcome-dashboard.png?v=rc1[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/02-preset-hub.png?v=rc1][IMG]https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/thumbs/02-preset-hub.png?v=rc1[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/03-custom-patches.png?v=rc1][IMG]https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/thumbs/03-custom-patches.png?v=rc1[/IMG][/URL]
+
+[URL=https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/04-review-ready.png?v=rc1][IMG]https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/thumbs/04-review-ready.png?v=rc1[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/05-live-native-patch.png?v=rc1][IMG]https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/thumbs/05-live-native-patch.png?v=rc1[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/06-install-complete.png?v=rc1][IMG]https://raw.githubusercontent.com/Miustone/SmaliPatcherANI/main/screenshots/thumbs/06-install-complete.png?v=rc1[/IMG][/URL]
+
+[COLOR=#7F8C8D][SIZE=2]1. Welcome & Live Probe • 2. Presets, Restore & ANF • 3. Custom Patch Selection • 4. Review & Safety Guards • 5. Live Native Patch (0.21s!) • 6. Complete & 1-Tap Reboot[/SIZE][/COLOR]
+[/CENTER]
+[/SPOILER]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
+[SIZE=5][B][COLOR=#0099CC]What is SmaliPatcherANI?[/COLOR][/B][/SIZE]
+[B]SmaliPatcherANI[/B] patches your Android 10–17 device's own [ICODE]services.jar[/ICODE] directly on the phone as a [B][COLOR=#00AA55]100% systemless[/COLOR][/B] Magisk / KernelSU / APatch module — [B]no PC, no ADB, no Java required in Recovery![/B]
+
+Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Next-Installer (ANI) V26.11-RC5[/URL][/B] and [B][URL=https://github.com/saadnahid7/SmaliPatcherReborn]SmaliPatcherReborn[/URL][/B], a single flashable ZIP gives you:
+[LIST]
+[*][B][COLOR=#00AA55]Instant Native Recovery DEX Patcher (0.21s on Pixel 7 Pro!):[/COLOR][/B] Bundles a tiny [B]108 KB static C11 binary[/B] ([ICODE]arm64-v8a[/ICODE] & [ICODE]armeabi-v7a[/ICODE]) that parses DEX 035–041 multi-DEX containers, patches all selected methods in-place, recomputes DEX SHA-1 & Adler-32, and writes a 4-byte zipaligned [ICODE]services.jar[/ICODE] right inside Custom Recovery — [B]just 1 reboot![/B]
+[*][B][COLOR=#0099CC]Single Config Dual-Mode UI:[/COLOR][/B] Full 60–120Hz [B]AMOLED Modern Material 3 Touch GUI[/B] in Custom Recovery (TWRP / OrangeFox / AERA / PitchBlack) AND automatic [B]native C Volume Key Selector[/B] (with Back navigation) when flashed inside the Magisk / KernelSU / APatch app (using upstream [ICODE]engine.jar[/ICODE]) — plus full [B]WebUI[/B] support!
+[*][B][COLOR=#E67E22]6 Built-In Patches (Android 10–17 / API 29–37):[/COLOR][/B]
+  [LIST]
+  [*][B]Hide Mock Location Flag[/B] ([ICODE]mock-hide[/ICODE]) — [ICODE]Location.isMock()[/ICODE] stays [ICODE]false[/ICODE]
+  [*][B]Mock Apps Without Dev Setting[/B] ([ICODE]mock-permission[/ICODE]) — Test providers work without selecting a mock location app
+  [*][B]Allow Secure Screenshots[/B] ([ICODE]secure-flag[/ICODE]) — Disables [ICODE]FLAG_SECURE[/ICODE] screenshot & screen-recording blocks
+  [*][B]Disable High Volume Warning[/B] ([ICODE]high-volume[/ICODE]) — Removes safe-volume headphone popup
+  [*][B][COLOR=#E67E22][!][/COLOR] Disable Real GPS / GNSS[/B] ([ICODE]gnss-off[/ICODE]) — Ignores real GPS fixes (pair with a mock app)
+  [*][B][COLOR=#DC2626][!!][/COLOR] Overlay Any[/B] ([ICODE]overlay-any[/ICODE]) — Arbitrary & differently-signed RRO overlays (Android 11+/13+, auto-hidden on Android 10)
+  [/LIST]
+[*][B][COLOR=#9B59B6]4 Built-In Safety Guards + ANF Bootloop-Saver:[/COLOR][/B] Original [ICODE]services.jar[/ICODE] is never touched. Protected by SHA-256 integrity check, 3-boot automatic Bootloop Guard, ROM Update fingerprint mismatch guard, and built-in [B]AROMA-Next-Filemanager (ANF)[/B] 1-tap Bootloop-Saver!
+[/LIST]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
+[SIZE=5][B][COLOR=#0099CC]Downloads & Installation[/COLOR][/B][/SIZE]
+[B]GitHub Releases:[/B] [URL=https://github.com/Miustone/SmaliPatcherANI/releases]https://github.com/Miustone/SmaliPatcherANI/releases[/URL]
+
+[LIST=1]
+[*]Download [B][COLOR=#00AA55]SmaliPatcherANI-v1.0-RC1.zip[/COLOR][/B] and copy it to your phone.
+[*]Flash in [B]Custom Recovery[/B] (TWRP / OrangeFox / AERA → Touch GUI + instant 0.2s native patch!) OR in the [B]Magisk / KernelSU / APatch[/B] app (Volume Key Selector + live ART [ICODE]engine.jar[/ICODE]).
+[*]Pick a 1-tap preset (*Mock Location Bundle*, *Privacy & Media*, *Mock + Secure Screenshots*) or tap [B]Custom Patch Selection[/B] to toggle any of the 6 patches.
+[*]Review your selection, install, and [B]reboot once[/B]!
+[/LIST]
+
+[B][COLOR=#00AA55]Live-Verified Hardware:[/COLOR][/B]
+[LIST]
+[*][B]Google Pixel 7 Pro[/B] ([ICODE]cheetah[/ICODE], [B]Android 17 / API 37[/B]) — OrangeFox R12.0 + Magisk — Patched 25.5 MB [ICODE]services.jar[/ICODE] (3/3 DEX) in [B]0.21s[/B] inside Recovery, booted cleanly on first try, verified live [ICODE]mock-permission[/ICODE] & [ICODE]mock-hide[/ICODE] (zero [ICODE]mock[/ICODE] flag in [ICODE]dumpsys location[/ICODE])!
+[/LIST]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
+[SIZE=4][B][COLOR=#0099CC]Links & Credits[/COLOR][/B][/SIZE]
+[LIST]
+[*][B]Source, Releases & Native C11 Patcher (GitHub):[/B] [URL=https://github.com/Miustone/SmaliPatcherANI]https://github.com/Miustone/SmaliPatcherANI[/URL]
+[*][B]Powered by AROMA-Next-Installer (ANI) & aroma-next-action:[/B] [URL=https://github.com/Miustone/AROMA-Next-Installer]ANI GitHub[/URL] • [URL=https://xdaforums.com/t/aroma-next-installer.4809387/]ANI XDA Thread[/URL] • [URL=https://github.com/Miustone/aroma-next-action]aroma-next-action[/URL]
+[*][B]Upstream Engine & Safety Guards:[/B] [URL=https://github.com/saadnahid7/SmaliPatcherReborn]saadnahid7 (SmaliPatcherReborn — MIT License)[/URL] — thanks to [B]fOmey[/B] & [B]sabpprook[/B]
+[*][B]Support:[/B] [URL=https://xdaforums.com/m/miustone.4756773/][COLOR=#00AA55]Miustone[/COLOR][/URL] (XDA & [URL=https://github.com/Miustone]GitHub[/URL])
+[/LIST]

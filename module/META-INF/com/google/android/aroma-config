@@ -1,0 +1,222 @@
+###
+# SmaliPatcherANI — AROMA-Next-Installer (ANI) Configuration
+# Single config drives BOTH:
+#   - Custom Recovery (BOOTMODE=0): 60-120Hz AMOLED Modern Material 3 Touch GUI
+#   - Root Manager App (BOOTMODE=1): Built-in ANI Volume Key Selector
+###
+
+ini_set("rom_name",             "SmaliPatcherANI");
+ini_set("rom_version",          "v1.0-RC1");
+ini_set("rom_author",           "Miustone & saadnahid7");
+ini_set("rom_device",           "Android 10-17 (arm64/arm32)");
+ini_set("rom_date",             "2026");
+
+anisplash(
+    2,
+    "splash/a1", 320,
+    "splash/a2", 28,
+    "splash/a3", 28,
+    "splash/a4", 28,
+    "splash/a5", 28,
+    "splash/a6", 28
+);
+
+fontresload("0", "ttf/GoogleSans-Regular.ttf;ttf/Roboto-Regular.ttf;ttf/DroidSansFallback.ttf;", "12");
+fontresload("1", "ttf/GoogleSans-Regular.ttf;ttf/Roboto-Regular.ttf;ttf/DroidSansFallback.ttf;", "14");
+
+theme("amoled");
+
+# Extract Option 2 native recovery patcher marker if bundled inside this ZIP
+ziptotmp("bin/smalipatcher-native-arm64", "has_native_patcher");
+
+# Run live hardware, ROM API & services.jar pre-flight probe
+ziptotmp("META-INF/com/google/android/smali-probe.sh", "smali-probe.sh");
+exec("/sbin/sh", "/tmp/aroma/smali-probe.sh");
+
+if prop("probe.prop", "api_ok") != "1" then
+  alert(
+    "Unsupported Android Version",
+    "SmaliPatcherANI requires <b>Android 10 to 17</b> (API 29+).\n\n" +
+    "Detected: <b>" + prop("probe.prop", "device_info") + "</b>\n\n" +
+    "No changes will be made to your system.",
+    "@alert"
+  );
+  exit("");
+endif;
+
+if prop("probe.prop", "jar_ok") != "1" then
+  alert(
+    "services.jar Notice",
+    "<b>Source JAR Status:</b> " + prop("probe.prop", "jar_status") + "\n\n" +
+    "ROMs with a stripped services.jar (code only in odex/vdex) are not supported yet.\n" +
+    "You can still inspect the UI, or exit safely without modifying your device.",
+    "@alert"
+  );
+endif;
+
+# Build dynamic saved-profile line for Welcome screen
+if prop("probe.prop", "has_saved") == "1" then
+  setvar("saved_line", "<b>Saved Config:</b> " + prop("probe.prop", "saved_list") + "\n");
+else
+  setvar("saved_line", "");
+endif;
+
+# ==============================================================================
+# SCREEN 1: Welcome & Live Device Dashboard
+# ==============================================================================
+viewbox(
+  "SmaliPatcherANI",
+  "<b>On-Device services.jar Patcher (Android 10-17)</b>\n" +
+  "Zero PC Required • 100% Systemless Overlay\n\n" +
+  "<b>Device:</b> " + prop("probe.prop", "device_info") + "\n" +
+  "<b>Target:</b> <#selectbg_g>" + prop("probe.prop", "root_name") + "</#>\n" +
+  "<b>services.jar:</b> " + prop("probe.prop", "jar_status") + "\n" +
+  "<b>Engine:</b> " + prop("probe.prop", "engine_mode") + "\n" +
+  getvar("saved_line") + "\n" +
+  "<i>Original services.jar is never modified. Built-in SHA-256, 3-boot Bootloop & ROM Update Guards protect your device.</i>",
+  "@welcome"
+);
+
+# ==============================================================================
+# SCREEN 2: Setup Mode Hub
+# ==============================================================================
+if prop("probe.prop", "has_saved") == "1" then
+  menubox(
+    "Select Patch Profile",
+    "Choose a 1-tap preset, customize all patches, or open ANF:",
+    "@personalize",
+    "mode.prop",
+    "Mock Location Bundle (Recommended)", "Hide mock flag + Mock apps without Dev setting", "@install",
+    "Privacy & Media Bundle",             "Allow secure screenshots + High-volume warning off", "@apps",
+    "Mock + Secure Screenshots",          "Hide mock + Mock permission + FLAG_SECURE off", "@customize",
+    "Custom Patch Selection",             "Pick any combination of all 6 patches manually", "@info",
+    "Restore Saved Profile",              "Reuse saved: " + prop("probe.prop", "saved_list"), "@update",
+    "AROMA-Next-Filemanager (ANF)",       "Manage modules, Bootloop-Saver, Storage & Logs", "@apps"
+  );
+else
+  menubox(
+    "Select Patch Profile",
+    "Choose a 1-tap preset, customize all patches, or open ANF:",
+    "@personalize",
+    "mode.prop",
+    "Mock Location Bundle (Recommended)", "Hide mock flag + Mock apps without Dev setting", "@install",
+    "Privacy & Media Bundle",             "Allow secure screenshots + High-volume warning off", "@apps",
+    "Mock + Secure Screenshots",          "Hide mock + Mock permission + FLAG_SECURE off", "@customize",
+    "Custom Patch Selection",             "Pick any combination of all 6 patches manually", "@info",
+    "AROMA-Next-Filemanager (ANF)",       "Manage modules, Bootloop-Saver, Storage & Logs", "@apps"
+  );
+endif;
+
+# Handle ANF launch (item 6 when Restore Saved Profile is shown, item 5 otherwise)
+if prop("probe.prop", "has_saved") == "1" then
+  if prop("mode.prop", "selected") == "6" then
+    filemanager("/data/adb/modules");
+    back("1");
+  endif;
+else
+  if prop("mode.prop", "selected") == "5" then
+    filemanager("/data/adb/modules");
+    back("1");
+  endif;
+endif;
+
+# ==============================================================================
+# SCREEN 3: Custom Patch Selection (only when Mode 4 chosen)
+# ==============================================================================
+if prop("mode.prop", "selected") == "4" then
+  if prop("probe.prop", "has_overlay_any") == "1" then
+    form(
+      "Custom Patch Selection",
+      "Select the services.jar patches to apply to your ROM:",
+      "@customize",
+      "custom.prop",
+      "grp_core",        "Core Patches",                             "",                                                     "group",
+      "mock_hide",       "Hide Mock Location Flag",                  "Location.isMock() stays false for mock providers",     "check",
+      "mock_permission", "Mock Apps Without Dev Setting",            "Test providers work without selecting a mock app",     "check",
+      "secure_flag",     "Allow Secure Screenshots",                 "Disables FLAG_SECURE screenshot & recording blocks",   "check",
+      "grp_extra",       "Optional & Advanced Patches",              "",                                                     "group",
+      "high_volume",     "Disable High Volume Warning",              "Removes safe-volume headphone popup",                  "check",
+      "gnss_off",        "<#E67E22>[!]</#> Disable Real GPS / GNSS", "Ignores real GPS fixes (pair with a mock app!)",       "check",
+      "overlay_any",     "<#DC2626>[!!]</#> Overlay Any (A11+/A13+)","Allow arbitrary & differently-signed RRO overlays",    "check"
+    );
+  else
+    form(
+      "Custom Patch Selection",
+      "Select the services.jar patches for Android 10 (API 29):",
+      "@customize",
+      "custom.prop",
+      "grp_core",        "Core Patches",                             "",                                                     "group",
+      "mock_hide",       "Hide Mock Location Flag",                  "Location.isMock() stays false for mock providers",     "check",
+      "mock_permission", "Mock Apps Without Dev Setting",            "Test providers work without selecting a mock app",     "check",
+      "secure_flag",     "Allow Secure Screenshots",                 "Disables FLAG_SECURE screenshot & recording blocks",   "check",
+      "grp_extra",       "Optional Patches",                         "",                                                     "group",
+      "high_volume",     "Disable High Volume Warning",              "Removes safe-volume headphone popup",                  "check",
+      "gnss_off",        "<#E67E22>[!]</#> Disable Real GPS / GNSS", "Ignores real GPS fixes (pair with a mock app!)",       "check"
+    );
+  endif;
+endif;
+
+# ==============================================================================
+# SCREEN 4: Live Summary & Confirmation
+# ==============================================================================
+ziptotmp("META-INF/com/google/android/smali-summary.sh", "smali-summary.sh");
+exec("/sbin/sh", "/tmp/aroma/smali-summary.sh");
+
+if prop("summary.prop", "patch_count") == "0" then
+  alert(
+    "No Patches Selected",
+    "You did not select any patches.\n\nPlease go back and enable at least one patch.",
+    "@alert"
+  );
+  back("1");
+endif;
+
+textbox(
+  "Review & Ready to Install",
+  "Verify your selected patches before installing SmaliPatcherANI:",
+  "@confirm",
+  readtmpfile("summary.txt")
+);
+
+if prop("summary.prop", "has_warn") == "1" then
+  if confirm(
+    "Advanced Patch Notice",
+    "You enabled an optional/advanced patch (<b>GNSS Off</b> or <b>Overlay Any</b>).\n\n" +
+    "Are you sure you want to continue? (100% systemless & protected by 3-boot guard.)",
+    "@alert",
+    "Install",
+    "Go Back"
+  ) == "no" then
+    back("2");
+  endif;
+endif;
+
+# ==============================================================================
+# SCREEN 5: Install & Live Output
+# ==============================================================================
+setvar("retstatus",
+  install(
+    "Installing SmaliPatcherANI",
+    "Configuring and installing your systemless services.jar patcher...",
+    "@install",
+    "Installation complete!"
+  )
+);
+
+ini_set("text_next", "Finish");
+
+checkviewbox(
+  "Installation Complete",
+  "<b>SmaliPatcherANI</b> finished with exit code <b>" + getvar("retstatus") + "</b>.\n\n" +
+  "<b>Profile:</b> " + prop("summary.prop", "preset_name") + " (" + prop("summary.prop", "patch_count") + " patch(es))\n" +
+  "<b>Config saved:</b> /data/adb/smalipatcher/patches.conf\n\n" +
+  "<i>Tip: Use the WebUI in KernelSU/Magisk or reflash anytime to toggle patches!</i>",
+  "@finish",
+  "Reboot device now",
+  "0",
+  "reboot_it"
+);
+
+if prop("reboot_it", "selected") == "1" then
+  reboot("now");
+endif;

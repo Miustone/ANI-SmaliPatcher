@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smali Patcher Reborn</title>
+<style>
+  :root {
+    --bg:#f4f5f7; --card:#fff; --ink:#15181d; --dim:#5d6673; --line:#e1e4ea;
+    --accent:#2f6df6; --accent-ink:#fff; --ok:#1a8f4c; --warn:#b76e00; --bad:#c62f3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --card:#181b21; --ink:#e8eaee; --dim:#9aa3b0; --line:#272b33; --accent:#6b9bff; --accent-ink:#0b1020; --ok:#4cc585; --warn:#e3a03a; --bad:#ff7a84; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; padding:16px 16px 40px; max-width:640px; margin-inline:auto; }
+  h1 { font-size:20px; margin:4px 0 2px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:14px; }
+  .card h2 { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); margin:0 0 10px; font-weight:600; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+  .row:first-of-type { border-top:0; padding-top:0; }
+  .row b { display:block; font-weight:600; }
+  .row small { color:var(--dim); }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:13px; }
+  .kv span:nth-child(odd) { color:var(--dim); }
+  .kv span:nth-child(even) { word-break:break-all; }
+  .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:12px; font-weight:600; border:1px solid currentColor; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  input[type=checkbox] { appearance:none; width:46px; height:26px; border-radius:99px; background:var(--line); position:relative; flex:none; transition:background .15s; cursor:pointer; }
+  input[type=checkbox]::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .15s; }
+  input[type=checkbox]:checked { background:var(--accent); }
+  input[type=checkbox]:checked::after { transform:translateX(20px); }
+  button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:11px 16px; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:default; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  pre { margin:10px 0 0; padding:10px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font:12px/1.4 ui-monospace, monospace; max-height:220px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+  .note { font-size:13px; color:var(--dim); margin-top:10px; }
+  .banner { padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:14px; border:1px solid var(--warn); color:var(--warn); }
+  .support { display:flex; align-items:center; gap:12px; padding:10px 14px; }
+  .support .heart, .dhead .heart { flex:none; width:38px; height:38px; border-radius:50%; background:#ffab00; display:grid; place-items:center; }
+  .support .heart svg, .dhead .heart svg { width:20px; height:20px; fill:#004d40; }
+  .support .t { flex:1; min-width:0; } .support .t b { display:block; font-weight:600; } .support .t small { color:var(--dim); }
+  .support button { padding:8px 16px; background:#00796b; color:#fff; }
+  dialog { border:0; padding:0; border-radius:18px; width:min(92vw, 420px); background:var(--card); color:var(--ink); box-shadow:0 24px 60px rgba(0,0,0,.35); overflow:hidden; }
+  dialog[open] { animation:pop .22s ease-out; }
+  dialog::backdrop { background:rgba(8,12,12,.5); backdrop-filter:blur(2px); }
+  @keyframes pop { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+  .dhead { display:flex; align-items:center; gap:12px; padding:16px 18px; color:#fff; background:linear-gradient(135deg,#00897b,#004d40); }
+  .dhead .heart { width:42px; height:42px; } .dhead b { display:block; font-size:17px; } .dhead small { opacity:.8; }
+  .dbody { padding:12px 18px 16px; }
+  .dtext { margin:0 0 6px; font-size:13px; color:var(--dim); }
+  .wallet { display:grid; grid-template-columns:38px 1fr auto; gap:10px; align-items:center; padding:9px 0; border-top:1px solid var(--line); }
+  .wallet:first-of-type { border-top:0; }
+  .coin { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; color:#fff; font:700 10px/1 system-ui, sans-serif; }
+  .wallet b { display:block; font-size:13px; font-weight:600; }
+  .wallet code { display:block; margin-top:2px; font:11px/1.35 ui-monospace, monospace; color:var(--dim); word-break:break-all; user-select:all; -webkit-user-select:all; }
+  .wallet button { padding:6px 12px; font-size:13px; }
+  .dfoot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+  .dfoot small { color:var(--dim); font-size:11px; }
+  .dfoot button { padding:8px 18px; background:#00796b; color:#fff; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<h1>Smali Patcher Reborn</h1>
+<div class="sub">Patches the framework on this device. Changes take effect after a reboot.</div>
+
+<div id="devbanner" class="banner" hidden>Preview mode: no root manager detected, showing sample data.</div>
+
+<div class="card">
+  <h2>Status</h2>
+  <div class="kv" id="status"></div>
+</div>
+
+<div class="card">
+  <h2>Patches</h2>
+  <div id="patches"></div>
+  <div class="actions">
+    <button id="apply">Save &amp; re-patch</button>
+    <button id="reload" class="ghost">Reload</button>
+  </div>
+  <div class="note" id="applyNote">Re-patching rebuilds services.jar from your current ROM. Reboot afterwards.</div>
+  <pre id="out" hidden></pre>
+</div>
+
+<div class="card">
+  <h2>Safety</h2>
+  <div class="note" style="margin-top:0">If the device fails to finish booting three times in a row, the module disables itself. After a ROM update it also disables itself until you re-patch.</div>
+  <pre id="guard" hidden></pre>
+  <div class="actions">
+    <button id="showlog" class="ghost">Last patch log</button>
+    <button id="reboot" class="ghost">Reboot</button>
+  </div>
+  <pre id="log" hidden></pre>
+</div>
+
+<div class="card support" id="donate" hidden>
+  <span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+  <span class="t"><b>Keep free tools free</b><small>Support Smali Patcher Reborn</small></span>
+  <button id="donateBtn">Donate</button>
+</div>
+
+<dialog id="donateDlg">
+  <div class="dhead">
+    <span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    <span><b>Keep free tools free</b><small>Support Smali Patcher Reborn</small></span>
+  </div>
+  <div class="dbody">
+    <p class="dtext">Your support keeps this project free, maintained for every new Android release, and inspires the next free tool. Any amount helps.</p>
+    <div id="wallets"></div>
+    <div class="dfoot"><small>Send only the coin shown, on the network shown.</small><button id="donateClose">Close</button></div>
+  </div>
+</dialog>
+
+<script>
+const MOD  = '/data/adb/modules/smalipatcher_ani';
+const CFG  = '/data/adb/smalipatcher';
+const INFO = {
+  'mock-hide':       ['Hide mock-location flag',            'Apps that check Location.isMock() see a normal location.'],
+  'mock-permission': ['Mock apps without developer setting','Test providers work without picking a "mock location app".'],
+  'secure-flag':     ['Allow screenshots in secure windows','Ignores FLAG_SECURE for capture and screen recording.'],
+  'high-volume':     ['High volume warning off','No safe-volume popup when raising headphone volume.'],
+  'gnss-off':        ['GNSS updates off','Real GPS fixes are ignored. Pair with a mock location app.'],
+  'overlay-any':     ['Overlay any','Overlay apps can override any resource (Android 11+) and install without a matching signature (Android 13+). Advanced.'],
+};
+
+// ---- shell bridge: KernelSU / APatch / WebUI-X inject window.ksu; otherwise run in preview mode ----
+const preview = typeof ksu === 'undefined';
+const PREVIEW_API = +(new URLSearchParams(location.search).get('api') || 36);
+const fake = { conf:'mock-hide=1\nmock-permission=1\nsecure-flag=0\nhigh-volume=0\ngnss-off=0\noverlay-any=0\n', applied:'mock-hide,mock-permission\n' };
+function sh(cmd) {
+  if (preview) return Promise.resolve(previewShell(cmd));
+  return new Promise(res => {
+    const cb = 'cb_' + Math.random().toString(36).slice(2);
+    window[cb] = (code, out, err) => { delete window[cb]; res({ code, out: out || '', err: err || '' }); };
+    ksu.exec(cmd, '{}', cb);
+  });
+}
+function previewShell(cmd) {
+  const o = s => ({ code:0, out:s, err:'' });
+  if (cmd.includes('patches.conf') && cmd.startsWith('cat')) return o(fake.conf);
+  if (cmd.includes('printf')) { fake.conf = cmd.match(/printf '%s' '([\s\S]*?)' >/)[1]; return o(''); }
+  if (cmd.includes('patches.applied')) return o(fake.applied);
+  if (cmd.includes('getprop ro.build.version.release')) return o('16');
+  if (cmd.includes('getprop ro.build.version.sdk')) return o(String(PREVIEW_API));
+  if (cmd.includes('applicable.sh')) return o(Object.keys(INFO).filter(k => !(k === 'overlay-any' && PREVIEW_API < 30)).join('\n'));
+  if (cmd.includes('getprop ro.build.fingerprint')) return o('google/sample/device:16/BE2A.250530.026/1:user/release-keys');
+  if (cmd.includes('fingerprint') && cmd.startsWith('cat')) return o('google/sample/device:16/BE2A.250530.026/1:user/release-keys');
+  if (cmd.includes('repatch.sh')) return o('Patches: ' + fake.conf.split('\n').filter(l => l.endsWith('=1')).map(l => l.split('=')[0]).join(',') + '\n- Patching...\n  OK\nDone. Reboot to apply.');
+  if (cmd.includes('boot_count')) return o('0');
+  if (cmd.includes('guard.log')) return o('');
+  if (cmd.includes('last-patch.log')) return o('hits: {mock-hide/MockLocationProvider=1, ...}\nOK');
+  if (cmd.includes('disable')) return o('active');
+  return o('');
+}
+
+const $ = id => document.getElementById(id);
+
+// ---- donate: make-module.ps1 replaces the marker with the wallets from donate/wallets.json (left empty: card hidden) ----
+const WALLETS = /*WALLETS*/[];
+const COIN_COLOR = { BTC:'#f7931a', ETH:'#627eea', USDT:'#26a17b' };
+function mk(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+async function copyText(text, btn) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* WebUI webviews often block the async clipboard */ }
+  if (!ok) {
+    const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e) { }
+    t.remove();
+  }
+  btn.textContent = ok ? 'Copied' : 'Select it';
+  setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+}
+function renderDonate() {
+  if (!WALLETS.length) return;
+  $('donate').hidden = false;
+  const box = $('wallets');
+  WALLETS.forEach(w => {
+    const d = mk('div', undefined, 'wallet');
+    const coin = mk('span', w.ticker, 'coin'); coin.style.background = COIN_COLOR[w.ticker] || '#00796b';
+    const info = mk('div'); info.append(mk('b', w.coin + ' \u00b7 ' + w.network), mk('code', w.address));
+    const b = mk('button', 'Copy', 'ghost'); b.onclick = () => copyText(w.address, b);
+    d.append(coin, info, b); box.append(d);
+  });
+  const dlg = $('donateDlg');
+  const open = () => { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); };
+  const close = () => { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); };
+  $('donateBtn').onclick = open;
+  $('donateClose').onclick = close;
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });   // a tap on the dimmed area closes it
+}
+renderDonate();
+let conf = {};
+let AVAIL = null;   // ids of the patches that exist on this Android version (null = unknown, show all)
+
+function parseConf(t) { const c = {}; t.split('\n').forEach(l => { const m = l.match(/^([\w-]+)=(\d)$/); if (m) c[m[1]] = m[2] === '1'; }); return c; }
+function confText() { return Object.keys(INFO).map(k => { const el = $('p_' + k); return k + '=' + (el && el.checked ? 1 : 0); }).join('\n') + '\n'; }
+
+async function load() {
+  $('devbanner').hidden = !preview;
+  const [rel, api, fp, fpMod, applied, boot, disabled, guard, confRaw, availRaw] = await Promise.all([
+    sh('getprop ro.build.version.release'), sh('getprop ro.build.version.sdk'), sh('getprop ro.build.fingerprint'),
+    sh('cat ' + MOD + '/fingerprint 2>/dev/null'), sh('cat ' + MOD + '/patches.applied 2>/dev/null'),
+    sh('cat ' + CFG + '/boot_count 2>/dev/null'),
+    sh('[ -f ' + MOD + '/disable ] && echo disabled || { [ -d ' + MOD + '/system ] && echo active || echo nosystem; }'),
+    sh('cat ' + CFG + '/guard.log 2>/dev/null'), sh('cat ' + CFG + '/patches.conf 2>/dev/null'),
+    sh('sh ' + MOD + '/applicable.sh 2>/dev/null'),
+  ]);
+  // an empty answer (engine not reachable) shows everything; the engine still skips what does not apply
+  const ids = availRaw.out.split('\n').map(x => x.trim()).filter(Boolean);
+  AVAIL = ids.length ? new Set(ids) : null;
+  const same = fp.out.trim() === fpMod.out.trim() && fpMod.out.trim() !== '';
+  const st = disabled.out.trim();
+  const stateHtml = st === 'active' && same ? '<span class="pill ok">active</span>'
+                  : st === 'disabled' ? '<span class="pill bad">disabled</span>'
+                  : !same ? '<span class="pill warn">needs re-patch (ROM changed)</span>' : '<span class="pill warn">not patched</span>';
+  $('status').innerHTML =
+    '<span>State</span><span>' + stateHtml + '</span>' +
+    '<span>Android</span><span>' + rel.out.trim() + ' (API ' + api.out.trim() + ')</span>' +
+    '<span>Applied</span><span>' + (applied.out.trim() || 'none') + '</span>' +
+    '<span>Boot counter</span><span>' + (boot.out.trim() || '0') + '</span>';
+  const g = guard.out.trim();
+  $('guard').hidden = !g; $('guard').textContent = g;
+
+  conf = parseConf(confRaw.out);
+  $('patches').innerHTML = Object.entries(INFO).filter(([k]) => !AVAIL || AVAIL.has(k)).map(([k, [t, d]]) =>
+    '<label class="row"><span><b>' + t + '</b><small>' + d + '</small></span><input type="checkbox" id="p_' + k + '"' + (conf[k] ? ' checked' : '') + '></label>').join('');
+}
+
+$('apply').onclick = async () => {
+  const b = $('apply'); b.disabled = true; b.textContent = 'Patching...';
+  $('out').hidden = false; $('out').textContent = 'Working...';
+  const w = await sh("printf '%s' '" + confText() + "' > " + CFG + '/patches.conf');
+  const r = await sh('sh ' + MOD + '/repatch.sh 2>&1');
+  $('out').textContent = (r.out + r.err).trim() || '(no output)';
+  b.disabled = false; b.textContent = 'Save & re-patch';
+  load();
+};
+$('reload').onclick = load;
+$('showlog').onclick = async () => { const r = await sh('tail -n 40 ' + CFG + '/last-patch.log'); $('log').hidden = false; $('log').textContent = r.out.trim() || '(empty)'; };
+$('reboot').onclick = () => { if (confirm('Reboot now?')) sh('svc power reboot || reboot'); };
+load();
+</script>
+<div class="note" style="text-align:center;margin-top:8px">By <b>saadnahid7</b> · <a href="https://droidrooter.com" style="color:var(--accent)">droidrooter.com</a> · <a href="https://github.com/saadnahid7/SmaliPatcherReborn" style="color:var(--accent)">GitHub</a></div>
+</body>
+</html>

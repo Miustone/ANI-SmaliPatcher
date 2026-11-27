@@ -1,0 +1,6 @@
+id=smalipatcher_ani
+name=SmaliPatcherANI
+version=v1.0-RC1
+versionCode=100
+author=Miustone (Engine: saadnahid7)
+description=On-device Android 10-17 services.jar patcher powered by AROMA-Next-Installer (ANI) & SmaliPatcherReborn (v0.5.1-dev). No PC required!
