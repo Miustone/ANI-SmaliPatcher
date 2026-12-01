@@ -1,11 +1,11 @@
 ###
-# SmaliPatcherANI — AROMA-Next-Installer (ANI) Configuration
+# ANI-SmaliPatcher — AROMA-Next-Installer (ANI) Configuration
 # Single config drives BOTH:
 #   - Custom Recovery (BOOTMODE=0): 60-120Hz AMOLED Modern Material 3 Touch GUI
 #   - Root Manager App (BOOTMODE=1): Built-in ANI Volume Key Selector
 ###
 
-ini_set("rom_name",             "SmaliPatcherANI");
+ini_set("rom_name",             "ANI-SmaliPatcher");
 ini_set("rom_version",          "v1.0-RC1");
 ini_set("rom_author",           "Miustone & saadnahid7");
 ini_set("rom_device",           "Android 10-17 (arm64/arm32)");
@@ -36,7 +36,7 @@ exec("/sbin/sh", "/tmp/aroma/smali-probe.sh");
 if prop("probe.prop", "api_ok") != "1" then
   alert(
     "Unsupported Android Version",
-    "SmaliPatcherANI requires <b>Android 10 to 17</b> (API 29+).\n\n" +
+    "ANI-SmaliPatcher requires <b>Android 10 to 17</b> (API 29+).\n\n" +
     "Detected: <b>" + prop("probe.prop", "device_info") + "</b>\n\n" +
     "No changes will be made to your system.",
     "@alert"
@@ -65,7 +65,7 @@ endif;
 # SCREEN 1: Welcome & Live Device Dashboard
 # ==============================================================================
 viewbox(
-  "SmaliPatcherANI",
+  "ANI-SmaliPatcher",
   "<b>On-Device services.jar Patcher (Android 10-17)</b>\n" +
   "Zero PC Required • 100% Systemless Overlay\n\n" +
   "<b>Device:</b> " + prop("probe.prop", "device_info") + "\n" +
@@ -173,7 +173,7 @@ endif;
 
 textbox(
   "Review & Ready to Install",
-  "Verify your selected patches before installing SmaliPatcherANI:",
+  "Verify your selected patches before installing ANI-SmaliPatcher:",
   "@confirm",
   readtmpfile("summary.txt")
 );
@@ -196,7 +196,7 @@ endif;
 # ==============================================================================
 setvar("retstatus",
   install(
-    "Installing SmaliPatcherANI",
+    "Installing ANI-SmaliPatcher",
     "Configuring and installing your systemless services.jar patcher...",
     "@install",
     "Installation complete!"
@@ -207,7 +207,7 @@ ini_set("text_next", "Finish");
 
 checkviewbox(
   "Installation Complete",
-  "<b>SmaliPatcherANI</b> finished with exit code <b>" + getvar("retstatus") + "</b>.\n\n" +
+  "<b>ANI-SmaliPatcher</b> finished with exit code <b>" + getvar("retstatus") + "</b>.\n\n" +
   "<b>Profile:</b> " + prop("summary.prop", "preset_name") + " (" + prop("summary.prop", "patch_count") + " patch(es))\n" +
   "<b>Config saved:</b> /data/adb/smalipatcher/patches.conf\n\n" +
   "<i>Tip: Use the WebUI in KernelSU/Magisk or reflash anytime to toggle patches!</i>",

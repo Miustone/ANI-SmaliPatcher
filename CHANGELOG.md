@@ -1,4 +1,4 @@
-# Changelog — SmaliPatcherANI
+# Changelog — ANI-SmaliPatcher
 
 ## v1.0-RC1 — 2026-11-27
 - **Native In-Recovery DEX Patcher (`native/smalipatcher_native.c` — Option 2):**

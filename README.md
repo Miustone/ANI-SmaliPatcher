@@ -1,11 +1,11 @@
 <div align="center">
 
-# SmaliPatcherANI
+# ANI-SmaliPatcher
 
 **Instant On-Device Android 10–17 `services.jar` Patcher (`0.21s` Native In-Recovery!) — Powered by [AROMA-Next-Installer (`ANI`)](https://github.com/Miustone/AROMA-Next-Installer) & [SmaliPatcherReborn](https://github.com/saadnahid7/SmaliPatcherReborn) — Zero PC Required!**
 
-[![Build & Release](https://github.com/Miustone/SmaliPatcherANI/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/SmaliPatcherANI/actions/workflows/release.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/Miustone/SmaliPatcherANI?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/SmaliPatcherANI/releases)
+[![Build & Release](https://github.com/Miustone/ANI-SmaliPatcher/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ANI-SmaliPatcher/actions/workflows/release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/Miustone/ANI-SmaliPatcher?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ANI-SmaliPatcher/releases)
 [![Engine](https://img.shields.io/badge/Engine-Native%20C11%20(0.21s)%20%2B%20Reborn%20v0.5.1--dev-00AA55)](native/smalipatcher_native.c)
 [![UI](https://img.shields.io/badge/UI-ANI%20V26.11--RC5%20%2B%20ANF-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
 [![CI Action](https://img.shields.io/badge/CI-aroma--next--action%40v1-6f42c1)](https://github.com/Miustone/aroma-next-action)
@@ -17,7 +17,7 @@
 
 ---
 
-**SmaliPatcherANI** brings full **Smali Patcher** (`services.jar`) patching directly onto your Android phone — **no PC, no ADB, no Java required in Recovery!**
+**ANI-SmaliPatcher** brings full **Smali Patcher** (`services.jar`) patching directly onto your Android phone — **no PC, no ADB, no Java required in Recovery!**
 
 Flashing a single ZIP gives you:
 - **Custom Recovery (`BOOTMODE=0` — TWRP / OrangeFox / AERA / PitchBlack):** Full **60–120Hz AMOLED Modern Material 3 Touch GUI** (`ANI`) + our **108 KB static C11 native DEX patcher** (`smalipatcher-native-arm64/arm32`) that patches a full 25 MB multi-DEX Android 17 `services.jar` **instantly in `0.21 seconds`** right inside Recovery — just **one reboot** and you're live!
@@ -120,7 +120,7 @@ Flashing a single ZIP gives you:
 Just like **[`ADSD`](https://github.com/Miustone/ADSD)**, **[`NLSound`](https://github.com/Miustone/NLSound)**, and **[`AROMA-Next-AnyKernel3`](https://github.com/Miustone/AROMA-Next-AnyKernel3)**, this repository commits **zero ~6 MB `ANI` binaries, zero fonts, and zero theme PNGs** into Git!
 
 ```text
-  SmaliPatcherANI/module/ (Pure Source + Patchers)    Miustone/AROMA-Next-Installer (Release)
+  ANI-SmaliPatcher/module/ (Pure Source + Patchers)    Miustone/AROMA-Next-Installer (Release)
   ├─ module.prop, customize.sh, lib.sh, guards        ├─ arm64-v8a & armeabi-v7a ANI+ANF binaries
   ├─ bin/smalipatcher-native-{arm64,arm32} (108 KB)   ├─ AMOLED Modern + 7 Classic Themes
   ├─ bin/engine.jar + webroot/index.html              ├─ 17 Material 3 Icons + 7 SIL OFL Fonts
@@ -132,18 +132,18 @@ Just like **[`ADSD`](https://github.com/Miustone/ADSD)**, **[`NLSound`](https://
                          + 4-Stage Verification Suite (tests/test_smalipatcher.py)
                                                │
                                                ▼
-                       dist/SmaliPatcherANI-v1.0-RC1.zip  (Ready to flash!)
+                       dist/ANI-SmaliPatcher-v1.0-RC1.zip  (Ready to flash!)
 ```
 
 - **Zero Binary Bloat in Git:** 277 upstream `ANI` binaries & UI assets are merged dynamically in [`.github/workflows/release.yml`](.github/workflows/release.yml) via **[`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action)**.
-- **Automatic `ANI` + `ANF` Upgrades:** Every future release of `AROMA-Next-Installer` flows automatically into `SmaliPatcherANI` without touching a single vendored file.
+- **Automatic `ANI` + `ANF` Upgrades:** Every future release of `AROMA-Next-Installer` flows automatically into `ANI-SmaliPatcher` without touching a single vendored file.
 
 ---
 
 ## Building & Testing Locally
 
 ```bash
-# Build dist/SmaliPatcherANI-v1.0-RC1.zip locally
+# Build dist/ANI-SmaliPatcher-v1.0-RC1.zip locally
 # (auto-fetches & caches ANI Magisk Template into .aroma-cache/, or pass --aroma-zip <path> offline)
 python build.py
 
@@ -162,4 +162,4 @@ zig cc -target arm-linux-musleabihf -mcpu=cortex_a7 -static -O2 -s -std=c11 -D_P
 ## Credits & Licenses
 
 - **SmaliPatcherReborn Engine, Patch Catalog & Safety Guards:** **[saadnahid7](https://github.com/saadnahid7/SmaliPatcherReborn)** (MIT License) — thanks to **fOmey** (original Smali Patcher) and **sabpprook** (SmaliPatcherEx).
-- **SmaliPatcherANI Native C11 In-Recovery DEX Patcher, `ANI`, `ANF` & `aroma-next-action`:** **[Miustone](https://github.com/Miustone/AROMA-Next-Installer)** (MIT / Apache License 2.0, based on 2013 Ahmad Amarullah `amarullz`).
+- **ANI-SmaliPatcher Native C11 In-Recovery DEX Patcher, `ANI`, `ANF` & `aroma-next-action`:** **[Miustone](https://github.com/Miustone/AROMA-Next-Installer)** (MIT / Apache License 2.0, based on 2013 Ahmad Amarullah `amarullz`).

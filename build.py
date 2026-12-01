@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Local packager for SmaliPatcherANI.zip.
+Local packager for ANI-SmaliPatcher.zip.
 Fetches AROMA-Next-Installer (ANI) binaries, UI assets & Magisk dispatcher from
 Miustone/AROMA-Next-Installer releases (cached in .aroma-cache/ or supplied via
 --aroma-zip for offline builds), overlays ./module (incl. engine.jar & custom
@@ -75,7 +75,7 @@ def maybe_lf(rel: str, data: bytes) -> bytes:
 
 
 def gh_request(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "SmaliPatcherANI-packager/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ANI-SmaliPatcher-packager/1.0"})
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
         req.add_header("Authorization", f"Bearer {token}")
@@ -161,8 +161,8 @@ def build(out_zip: Path, version: str = "latest", local_zip: str = "", archs: se
 
 def main() -> None:
     ver = read_version()
-    ap = argparse.ArgumentParser(description="Build SmaliPatcherANI flashable ZIP")
-    ap.add_argument("-o", "--output", type=Path, default=ROOT / "dist" / f"SmaliPatcherANI-{ver}.zip")
+    ap = argparse.ArgumentParser(description="Build ANI-SmaliPatcher flashable ZIP")
+    ap.add_argument("-o", "--output", type=Path, default=ROOT / "dist" / f"ANI-SmaliPatcher-{ver}.zip")
     ap.add_argument("--aroma-version", default="latest")
     ap.add_argument("--aroma-zip", default="")
     ap.add_argument("--architectures", default="arm64,arm32")

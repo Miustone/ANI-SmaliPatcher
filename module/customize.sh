@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# SmaliPatcherANI — Dual-Mode On-Device services.jar Patcher Installer
+# ANI-SmaliPatcher — Dual-Mode On-Device services.jar Patcher Installer
 # Drives BOTH Custom Recovery (ANI Touch GUI) and Root Apps (ANI VolKey Selector)
 # from a single aroma-config.
 #
@@ -37,7 +37,7 @@ if command -v aroma_run_config_if_needed >/dev/null 2>&1; then
 fi
 
 ui_print "********************************************"
-ui_print "             SmaliPatcherANI                "
+ui_print "             ANI-SmaliPatcher                "
 ui_print "   On-Device services.jar Patcher (A10-17)  "
 ui_print "********************************************"
 ui_print "  UI: AROMA-Next-Installer (Miustone)"
@@ -193,7 +193,7 @@ else
   ui_print "- ART (app_process) is not running in Recovery, so"
   ui_print "  service.sh will automatically patch services.jar via"
   ui_print "  engine.jar right after Android boots (zero PC needed!)."
-  ui_print "- Wait for the 'SmaliPatcherANI' notification after boot,"
+  ui_print "- Wait for the 'ANI-SmaliPatcher' notification after boot,"
   ui_print "  then reboot once more to activate your patches."
 fi
 
@@ -204,4 +204,4 @@ for s in action.sh applicable.sh post-fs-data.sh repatch.sh service.sh uninstall
 done
 [ -n "$NATIVE_BIN" ] && chmod 0755 "$NATIVE_BIN" 2>/dev/null || true
 
-command -v aroma_progress >/dev/null 2>&1 && aroma_progress 1.00 "SmaliPatcherANI installation complete!"
+command -v aroma_progress >/dev/null 2>&1 && aroma_progress 1.00 "ANI-SmaliPatcher installation complete!"

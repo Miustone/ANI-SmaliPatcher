@@ -3,7 +3,7 @@
 # Expects: MODPATH = directory that will hold system/framework/services.jar.
 
 CFG=/data/adb/smalipatcher
-LIVE=/data/adb/modules/smalipatcher_ani
+LIVE=/data/adb/modules/ani_smalipatcher
 ALL_PATCHES="mock-hide mock-permission secure-flag high-volume gnss-off overlay-any"
 DEFAULT_CONF="mock-hide=1
 mock-permission=1

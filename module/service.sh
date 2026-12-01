@@ -17,13 +17,13 @@ if [ -f "$MODDIR/pending_patch" ] || [ -f "$CFG/pending_patch" ]; then
     rm -f "$MODDIR/pending_patch" "$CFG/pending_patch"
     echo "$(date) [service.sh] Auto-patch succeeded! Reboot once to activate." >> "$CFG/auto-patch.log"
     if command -v cmd >/dev/null 2>&1; then
-      cmd notification post -S bigtext -t "SmaliPatcherANI" "smalipatcher_ani_done" \
+      cmd notification post -S bigtext -t "ANI-SmaliPatcher" "ani_smalipatcher_done" \
         "services.jar patched successfully! Reboot once to activate your selected patches." >/dev/null 2>&1 || true
     fi
   else
     echo "$(date) [service.sh] Auto-patch failed — see $CFG/last-patch.log" >> "$CFG/auto-patch.log"
     if command -v cmd >/dev/null 2>&1; then
-      cmd notification post -S bigtext -t "SmaliPatcherANI" "smalipatcher_ani_fail" \
+      cmd notification post -S bigtext -t "ANI-SmaliPatcher" "ani_smalipatcher_fail" \
         "On-device patching failed. Check /data/adb/smalipatcher/last-patch.log or open WebUI." >/dev/null 2>&1 || true
     fi
   fi

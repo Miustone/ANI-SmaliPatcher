@@ -1,4 +1,4 @@
-name: Build, Test & Release SmaliPatcherANI
+name: Build, Test & Release ANI-SmaliPatcher
 
 on:
   push:
@@ -29,9 +29,9 @@ jobs:
         run: |
           VER="$(grep -E '^version=' module/module.prop | head -n1 | cut -d'=' -f2- | tr -d '\r')"
           echo "version=${VER:-v1.0-RC1}" >> "$GITHUB_OUTPUT"
-          echo "zip_name=SmaliPatcherANI-${VER:-v1.0-RC1}.zip" >> "$GITHUB_OUTPUT"
+          echo "zip_name=ANI-SmaliPatcher-${VER:-v1.0-RC1}.zip" >> "$GITHUB_OUTPUT"
 
-      - name: Package SmaliPatcherANI with AROMA-Next-Installer Action
+      - name: Package ANI-SmaliPatcher with AROMA-Next-Installer Action
         id: ani
         uses: Miustone/aroma-next-action@v1
         with:
@@ -52,7 +52,7 @@ jobs:
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: smalipatcher-ani-zip
+          name: ani-smalipatcher-zip
           path: |
             dist/${{ steps.meta.outputs.zip_name }}
             dist/SHA256SUMS.txt
@@ -62,7 +62,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
-          name: ${{ startsWith(github.ref, 'refs/tags/') && format('SmaliPatcherANI {0}', github.ref_name) || 'SmaliPatcherANI (Latest Build)' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('ANI-SmaliPatcher {0}', github.ref_name) || 'ANI-SmaliPatcher (Latest Build)' }}
           prerelease: ${{ !startsWith(github.ref, 'refs/tags/') || contains(github.ref_name, '-PRE') || contains(github.ref_name, '-TEST') }}
           generate_release_notes: true
           make_latest: ${{ startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-PRE') && !contains(github.ref_name, '-TEST') && 'true' || 'false' }}

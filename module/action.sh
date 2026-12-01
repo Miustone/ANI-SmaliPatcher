@@ -2,7 +2,7 @@
 # Action button (Magisk 28+ / KernelSU / APatch): show status or trigger pending patch.
 MODDIR=${0%/*}
 CFG=/data/adb/smalipatcher
-echo "SmaliPatcherANI (Engine: SmaliPatcherReborn v0.5.1-dev)"
+echo "ANI-SmaliPatcher (Engine: SmaliPatcherReborn v0.5.1-dev)"
 if [ -f "$MODDIR/pending_patch" ] || [ -f "$CFG/pending_patch" ]; then
   echo "Status          : PENDING FIRST-BOOT PATCH — running now..."
   sh "$MODDIR/repatch.sh" && rm -f "$MODDIR/pending_patch" "$CFG/pending_patch"

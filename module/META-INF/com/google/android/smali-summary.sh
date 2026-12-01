@@ -1,5 +1,5 @@
 #!/sbin/sh
-# SmaliPatcherANI — Resolve chosen preset/custom flags into patches.conf & summary.txt
+# ANI-SmaliPatcher — Resolve chosen preset/custom flags into patches.conf & summary.txt
 AROMA_TMP="${AROMA_TMP:-/tmp/aroma}"
 mkdir -p "$AROMA_TMP"
 

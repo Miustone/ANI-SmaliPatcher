@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-End-to-end verification suite for SmaliPatcherANI.
+End-to-end verification suite for ANI-SmaliPatcher.
 Tests:
   1. ZIP packaging (required entries, Unix 0755/0644 perms, LF line endings, ANI assets)
   2. Strict Edify syntax & C buffer-size checks on aroma-config
@@ -25,7 +25,7 @@ def default_zip_path() -> Path:
     prop = (MODULE_DIR / "module.prop").read_text(encoding="utf-8")
     m = re.search(r"^version=(.+)$", prop, re.MULTILINE)
     ver = m.group(1).strip() if m else "v1.0-RC1"
-    return ROOT / "dist" / f"SmaliPatcherANI-{ver}.zip"
+    return ROOT / "dist" / f"ANI-SmaliPatcher-{ver}.zip"
 
 
 def find_posix_sh() -> tuple[list[str], str]:

@@ -1,5 +1,5 @@
 #!/sbin/sh
-# SmaliPatcherANI — AROMA-Next Magisk / KernelSU / APatch Module Installer Bridge
+# ANI-SmaliPatcher — AROMA-Next Magisk / KernelSU / APatch Module Installer Bridge
 # Supports:
 #   1) Magisk (App & Recovery) via /data/adb/magisk/util_functions.sh
 #   2) Standalone Recovery installer (KernelSU / APatch / decrypted /data in TWRP/OrangeFox/AERA)
@@ -44,7 +44,7 @@ if [ -f /data/adb/magisk/util_functions.sh ]; then
 fi
 
 # Path 2: Standalone Recovery Installer (KernelSU / APatch / decrypted /data)
-ui_print "@Initializing SmaliPatcherANI Installer..."
+ui_print "@Initializing ANI-SmaliPatcher Installer..."
 ui_print "- Using standalone AROMA-Next module installer (KernelSU / APatch / Recovery)"
 
 WORK="/tmp/aroma-mod-work"

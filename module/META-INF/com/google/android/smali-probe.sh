@@ -1,5 +1,5 @@
 #!/sbin/sh
-# SmaliPatcherANI — Live Device, ROM, Root & services.jar Pre-Flight Probe
+# ANI-SmaliPatcher — Live Device, ROM, Root & services.jar Pre-Flight Probe
 # Runs before Screen 1 in both Recovery (BOOTMODE=0) and Root Apps (BOOTMODE=1).
 # Supports SMALI_ROOT_PREFIX for offline automated testing.
 

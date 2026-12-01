@@ -1,5 +1,5 @@
-id=smalipatcher_ani
-name=SmaliPatcherANI
+id=ani_smalipatcher
+name=ANI-SmaliPatcher
 version=v1.0-RC1
 versionCode=100
 author=Miustone (Engine: saadnahid7)
