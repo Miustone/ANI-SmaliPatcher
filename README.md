@@ -7,7 +7,7 @@
 [![Build & Release](https://github.com/Miustone/ANI-SmaliPatcher/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ANI-SmaliPatcher/actions/workflows/release.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/Miustone/ANI-SmaliPatcher?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ANI-SmaliPatcher/releases)
 [![Engine](https://img.shields.io/badge/Engine-Native%20C11%20(0.21s)%20%2B%20Reborn%20v0.5.1--dev-00AA55)](native/smalipatcher_native.c)
-[![UI](https://img.shields.io/badge/UI-ANI%20V26.11--RC5%20%2B%20ANF-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
+[![UI](https://img.shields.io/badge/UI-ANI%20V26.12--RC4%20%2B%20ANF-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
 [![CI Action](https://img.shields.io/badge/CI-aroma--next--action%40v1-6f42c1)](https://github.com/Miustone/aroma-next-action)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
@@ -17,11 +17,15 @@
 
 ---
 
+> [!IMPORTANT]
+> **🚀 FULL TOUCH GUI EVERYWHERE — Bye-bye Volume-Key menus! (`ANI V26.12-RC4`)**
+> Flash **ANY** ANI ZIP (Modules, AnyKernel3 Kernels, `ANI-SmaliPatcher.zip`, Demo, ANF Filemanager, DFE+RO2RW) directly inside **Magisk, KernelSU & APatch Manager** or **Custom Recovery** — opens the **exact same 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio**, with **1-Tap Recovery Handover** (`openrecoveryscript` + preset replay) for live partition writes! *(Automatic Volume-Key fallback on Android <10 / headless)*
+
 **ANI-SmaliPatcher** brings full **Smali Patcher** (`services.jar`) patching directly onto your Android phone — **no PC, no ADB, no Java required in Recovery!**
 
 Flashing a single ZIP gives you:
 - **Custom Recovery (`BOOTMODE=0` — TWRP / OrangeFox / AERA / PitchBlack):** Full **60–120Hz AMOLED Modern Material 3 Touch GUI** (`ANI`) + our **108 KB static C11 native DEX patcher** (`smalipatcher-native-arm64/arm32`) that patches a full 25 MB multi-DEX Android 17 `services.jar` **instantly in `0.21 seconds`** right inside Recovery — just **one reboot** and you're live!
-- **Magisk / KernelSU / APatch App (`BOOTMODE=1`):** The **exact same `aroma-config`** runs automatically via `ANI`'s native C **Volume Key Selector** (with Back navigation) and patches live via `SmaliPatcherReborn`'s upstream `engine.jar` (plus WebUI support)!
+- **Magisk / KernelSU / APatch App (`BOOTMODE=1` — Android 10–17+):** The **exact same `aroma-config`** now launches the **full 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio** directly inside Android via **`ANI V26.12-RC4`** (automatic Volume-Key fallback on Android <10 / headless) and patches live via `SmaliPatcherReborn`'s upstream `engine.jar` (plus WebUI support)!
 - **Built-in `ANF` Bootloop-Saver:** Launch **AROMA-Next-Filemanager** directly from the wizard to manage modules, inspect `/data/adb/smalipatcher/last-patch.log`, or disable all modules in 1 tap.
 
 ---
@@ -108,7 +112,7 @@ Flashing a single ZIP gives you:
 | Environment | UI | Patching Engine | Speed & Reboots |
 | :--- | :--- | :--- | :--- |
 | **Custom Recovery (`BOOTMODE=0`)** | 60–120Hz **ANI** Touch GUI | **Native C11 Static DEX Patcher** (`native/smalipatcher_native.c`, `108 KB` `arm64` / `100 KB` `arm32`, DEX `035–041` + 4-byte zipalign + SHA-1/Adler-32) | **`~0.2s` live in Recovery → 1 Reboot!** |
-| **Root Manager App (`BOOTMODE=1`)** | Built-in **ANI** VolKey Selector (with Back) | Upstream **`SmaliPatcherReborn`** `engine.jar` (`dexlib2` via Android ART `app_process`) | Live in-app → 1 Reboot! |
+| **Root Manager App (`BOOTMODE=1`)** | **Full 60–120Hz ANI Touch GUI + Stereo Audio** *(VolKey fallback on Android <10)* | Upstream **`SmaliPatcherReborn`** `engine.jar` (`dexlib2` via Android ART `app_process`) | Live in-app → 1 Reboot! |
 | **Post-Install Re-Patching** | KernelSU / Magisk **WebUI** & Action Button | `repatch.sh` + `engine.jar` (shares `/data/adb/smalipatcher/patches.conf` with ANI!) | Toggle patches anytime! |
 
 *(If native binaries are ever omitted on an exotic architecture, `customize.sh` automatically falls back to **Option 1**: staging `pending_patch` so `service.sh` auto-patches via ART `engine.jar` on first boot with zero PC needed!)*

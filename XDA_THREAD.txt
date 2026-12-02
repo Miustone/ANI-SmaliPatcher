@@ -4,6 +4,11 @@
 
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
 
+[CENTER][SIZE=4][B][COLOR=#E67E22]🚀 FULL TOUCH GUI EVERYWHERE — Bye-bye Volume-Key menus! (ANI V26.12-RC4)[/COLOR][/B][/SIZE][/CENTER]
+Flash [B]ANY[/B] ANI ZIP (Modules, AnyKernel3 Kernels, [ICODE]ANI-SmaliPatcher.zip[/ICODE], Demo, ANF Filemanager, DFE+RO2RW) directly inside [B]Magisk, KernelSU & APatch Manager[/B] or [B]Custom Recovery[/B] — opens the [B]exact same 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio[/B], with [B]1-Tap Recovery Handover[/B] ([ICODE]openrecoveryscript[/ICODE] + preset replay) for live partition writes! [I](Automatic Volume-Key fallback on Android <10 / headless.)[/I]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
 [SIZE=5][B][COLOR=#0099CC]Screenshots[/COLOR][/B][/SIZE] [COLOR=#7F8C8D](Pixel 7 Pro • Android 17 / API 37 • OrangeFox R12.0 • AMOLED Modern + Google Sans — Click thumbnails for full QHD+ resolution)[/COLOR]
 
 [SPOILER="Click to view Screenshots (6 Thumbnails — Full QHD+ on Click)"]
@@ -21,10 +26,10 @@
 [SIZE=5][B][COLOR=#0099CC]What is ANI-SmaliPatcher?[/COLOR][/B][/SIZE]
 [B]ANI-SmaliPatcher[/B] patches your Android 10–17 device's own [ICODE]services.jar[/ICODE] directly on the phone as a [B][COLOR=#00AA55]100% systemless[/COLOR][/B] Magisk / KernelSU / APatch module — [B]no PC, no ADB, no Java required in Recovery![/B]
 
-Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Next-Installer (ANI) V26.11-RC5[/URL][/B] and [B][URL=https://github.com/saadnahid7/SmaliPatcherReborn]SmaliPatcherReborn[/URL][/B], a single flashable ZIP gives you:
+Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Next-Installer (ANI) V26.12-RC4[/URL][/B] and [B][URL=https://github.com/saadnahid7/SmaliPatcherReborn]SmaliPatcherReborn[/URL][/B], a single flashable ZIP gives you:
 [LIST]
 [*][B][COLOR=#00AA55]Instant Native Recovery DEX Patcher (0.21s on Pixel 7 Pro!):[/COLOR][/B] Bundles a tiny [B]108 KB static C11 binary[/B] ([ICODE]arm64-v8a[/ICODE] & [ICODE]armeabi-v7a[/ICODE]) that parses DEX 035–041 multi-DEX containers, patches all selected methods in-place, recomputes DEX SHA-1 & Adler-32, and writes a 4-byte zipaligned [ICODE]services.jar[/ICODE] right inside Custom Recovery — [B]just 1 reboot![/B]
-[*][B][COLOR=#0099CC]Single Config Dual-Mode UI:[/COLOR][/B] Full 60–120Hz [B]AMOLED Modern Material 3 Touch GUI[/B] in Custom Recovery (TWRP / OrangeFox / AERA / PitchBlack) AND automatic [B]native C Volume Key Selector[/B] (with Back navigation) when flashed inside the Magisk / KernelSU / APatch app (using upstream [ICODE]engine.jar[/ICODE]) — plus full [B]WebUI[/B] support!
+[*][B][COLOR=#0099CC]Full Touch GUI Everywhere (Recovery + Magisk / KernelSU / APatch!):[/COLOR][/B] Full 60–120Hz [B]AMOLED Modern Material 3 Touch GUI + Stereo Speaker Audio[/B] in [B]both[/B] Custom Recovery (TWRP / OrangeFox / AERA / PitchBlack) [B]AND directly inside Magisk, KernelSU, and APatch Manager[/B] on Android 10–17+ (bye-bye mandatory Volume Keys — automatic VolKey fallback on Android <10), plus full [B]WebUI[/B] support!
 [*][B][COLOR=#E67E22]6 Built-In Patches (Android 10–17 / API 29–37):[/COLOR][/B]
   [LIST]
   [*][B]Hide Mock Location Flag[/B] ([ICODE]mock-hide[/ICODE]) — [ICODE]Location.isMock()[/ICODE] stays [ICODE]false[/ICODE]
@@ -43,8 +48,8 @@ Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Nex
 [B]GitHub Releases:[/B] [URL=https://github.com/Miustone/ANI-SmaliPatcher/releases]https://github.com/Miustone/ANI-SmaliPatcher/releases[/URL]
 
 [LIST=1]
-[*]Download [B][COLOR=#00AA55]ANI-SmaliPatcher-v1.0-RC1.zip[/COLOR][/B] and copy it to your phone.
-[*]Flash in [B]Custom Recovery[/B] (TWRP / OrangeFox / AERA → Touch GUI + instant 0.2s native patch!) OR in the [B]Magisk / KernelSU / APatch[/B] app (Volume Key Selector + live ART [ICODE]engine.jar[/ICODE]).
+[*]Download [B][COLOR=#00AA55]ANI-SmaliPatcher.zip[/COLOR][/B] and copy it to your phone.
+[*]Flash in [B]Custom Recovery[/B] (TWRP / OrangeFox / AERA → Touch GUI + instant 0.2s native patch!) OR in the [B]Magisk / KernelSU / APatch[/B] app (full Material 3 Touch GUI + Stereo Audio + live ART [ICODE]engine.jar[/ICODE]!).
 [*]Pick a 1-tap preset (*Mock Location Bundle*, *Privacy & Media*, *Mock + Secure Screenshots*) or tap [B]Custom Patch Selection[/B] to toggle any of the 6 patches.
 [*]Review your selection, install, and [B]reboot once[/B]!
 [/LIST]
